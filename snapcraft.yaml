@@ -1,0 +1,41 @@
+name: gofumpt
+version: v0.9.2
+title: A stricter gofmt
+summary: Language Server for systemd unit files
+description: |
+  Enforce a stricter format than gofmt, while being backwards compatible.
+  That is, gofumpt is happy with a subset of the formats that gofmt is happy with.
+
+
+  The tool is a fork of gofmt as of Go 1.25.0, and requires Go 1.24 or later. It can
+  be used as a drop-in replacement to format your Go code, and running gofmt after
+  gofumpt should produce no changes.
+website: https://github.com/mvdan/gofumpt
+source-code: https://github.com/mvdan/gofumpt
+issues: https://github.com/mvdan/gofumpt/issues
+donation: https://github.com/sponsors/mvdan
+
+base: core24
+confinement: strict
+contact: brett.holman@canonical.com
+grade: stable
+license: BSD-3-Clause
+
+apps:
+  gofumpt:
+    command: bin/gofumpt
+    plugs: [home]
+    environment:
+      PATH: $SNAP/usr/bin:$PATH
+      GOCACHE: $SNAP_USER_COMMON/.cache/go-build
+      GOPATH: $SNAP_USER_COMMON/go
+
+parts:
+  gofumpt:
+    plugin: go
+    source: https://github.com/mvdan/gofumpt.git
+    source-tag: v0.9.2
+    build-packages:
+      - golang-go
+    stage-packages:
+      - golang-go
