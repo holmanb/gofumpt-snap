@@ -1,5 +1,5 @@
 name: gofumpt
-version: v0.9.2
+version: v0.12.0
 title: A stricter gofmt
 summary: Language Server for systemd unit files
 description: |
@@ -34,7 +34,7 @@ parts:
   gofumpt:
     plugin: go
     source: https://github.com/mvdan/gofumpt.git
-    source-tag: v0.9.2
+    source-tag: v0.12.0
     build-packages:
       - golang-go
     stage-packages:
